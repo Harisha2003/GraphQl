@@ -1,0 +1,21 @@
+type Student {
+    id: ID!
+    name: String!
+    course: String!
+}
+
+input StudentRequest {
+    name: String!
+    course: String!
+}
+
+type Query {
+    getAllStudents: [Student]
+    getStudentById(id: ID!): Student
+}
+
+type Mutation {
+    createStudent(request: StudentRequest!): Student
+    updateStudent(id: ID!, request: StudentRequest!): Student
+    deleteStudent(id: ID!): Boolean
+}
